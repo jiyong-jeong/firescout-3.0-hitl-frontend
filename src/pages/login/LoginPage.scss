@@ -1,0 +1,36 @@
+@use "@/styles/utils.scss" as *;
+
+.login__page__wrapper {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background-color: $secondary-200;
+
+  .login__page__background {
+    position: absolute;
+    height: 60vh;
+    width: 100%;
+    background-color: $primary-900;
+  }
+
+  .login__page__container {
+    position: relative;
+    z-index: 0;
+    @include flex(center, center);
+    gap: 64px;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+  }
+
+  .login__page__form__wrapper {
+    @include flex(center, center);
+    gap: 8px;
+    flex-direction: column;
+    width: 500px;
+    padding: 40px;
+    background-color: $white;
+    @include border(transparent);
+    @include shadow;
+  }
+}

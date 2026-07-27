@@ -1,0 +1,64 @@
+@use "@/styles/utils.scss" as *;
+
+@mixin status {
+  background-color: $white;
+  color: $text-primary;
+  border-radius: 8px;
+
+  &.info {
+    background-color: $white;
+    color: $text-primary;
+  }
+  &.success {
+    background-color: $white;
+    color: $text-primary;
+    border: 1px solid $green-500;
+  }
+  &.warning {
+    background-color: $white;
+    color: $text-primary;
+  }
+  &.error {
+    background-color: $white;
+    color: $text-primary;
+    border: 1px solid $red-500;
+  }
+}
+
+.ubt__toast__wrapper {
+  position: absolute;
+  min-width: 300px;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 101;
+
+  .ubt__toast__list {
+    .ubt__toast__text {
+      @include status;
+      height: 56px;
+      background-color: $white;
+      color: $text-primary;
+
+      &:not(:first-child) {
+        margin-top: 4px;
+      }
+
+      .ubt__toast__close {
+        cursor: pointer;
+      }
+
+      span {
+        // display: flex;
+        // align-items: center;
+        @include flex(center, initial);
+        gap: 8px;
+        // font-size: 16px;
+        // line-height: 150%;
+        @include text-base;
+        // font-weight: 500;
+        @include font-medium;
+      }
+    }
+  }
+}

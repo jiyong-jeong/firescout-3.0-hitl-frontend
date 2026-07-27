@@ -1,0 +1,15 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__sidebar.ubt__sidebar__popper {
+  .ubt__sidebar__base {
+    .ubt__sidebar__summary {
+      @include text-xl;
+      @include font-bold;
+      padding: 0;
+    }
+  }
+}
+
+.ubt__sidebar__button {
+  cursor: pointer;
+}

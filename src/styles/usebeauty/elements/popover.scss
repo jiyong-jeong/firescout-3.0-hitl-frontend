@@ -1,0 +1,11 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__popover__poper {
+  &:not(.ubt__select__options__poper) {
+    .ubt__popover__poper__content {
+      @include border($gray-300);
+      padding: 16px;
+      @include shadow;
+    }
+  }
+}

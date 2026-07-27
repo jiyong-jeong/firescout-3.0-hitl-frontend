@@ -1,0 +1,84 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__table {
+  @include border($gray-300);
+
+  .ubt__table__wrapper {
+    padding: 0;
+
+    .ubt__table__header__wrapper {
+      border-bottom: 1px solid $gray-300;
+
+      ul.ubt__table__head {
+        height: 41px;
+        background-color: $secondary-50;
+
+        div.ubt__table__th {
+          color: $text-secondary;
+
+          &.order {
+            div.ubt__table__th__context {
+              cursor: pointer;
+            }
+          }
+
+          div.ubt__table__th__context {
+            .ubt__table__text {
+              @include text-sm;
+              @include font-normal;
+            }
+          }
+        }
+      }
+    }
+
+    .ubt__table__body__wrapper {
+      padding-top: 0;
+      height: calc(100% - 42px);
+
+      .ubt__table__container {
+        .ubt__table__body {
+          li.ubt__table__row {
+            height: 60px;
+            border-bottom: 1px solid $gray-300;
+
+            div.ubt__table__tr {
+              div.ubt__table__td {
+                padding: 8px 16px;
+                color: $text-primary;
+
+                div.ubt__table__td__context {
+                  .ubt__table__text__node {
+                    font-size: 16px;
+                    line-height: 150%;
+                    font-weight: 400;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+#ubt__no__data {
+  height: 100%;
+
+  .content__wrapper {
+    @include flex(center, center);
+    flex-direction: column;
+    gap: 16px;
+    min-height: 538px;
+    height: 100%;
+
+    .ubt__no__data__text {
+      &::before {
+        @include text-base;
+        @include font-normal;
+        color: $text-secondary;
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+@use "@/styles/utils.scss" as *;
+
+header.topbar__header {
+  @include flex(center, space-between);
+  gap: 16px;
+  height: 60px;
+  align-self: stretch;
+  padding: 0 32px;
+  border-bottom: 1px solid $secondary-300;
+  background-color: $background-surface;
+
+  h2.building__label {
+    @include text-lg;
+    @include font-bold;
+    color: $text-primary;
+
+    span {
+      @include font-normal;
+    }
+  }
+
+  .topbar__header__user {
+    @include flex(center);
+    gap: 16px;
+    position: relative;
+    cursor: pointer;
+  }
+}

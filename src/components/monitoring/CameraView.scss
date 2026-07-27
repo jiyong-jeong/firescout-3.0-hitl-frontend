@@ -1,0 +1,302 @@
+.camera-view {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+
+  &.fullscreen {
+    border-radius: 0;
+    border: none;
+    
+    .camera-controls {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px;
+    }
+    
+    .camera-header, .camera-footer {
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+    }
+  }
+
+  &.error {
+    background: #fff;
+  }
+
+  .camera-header {
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+
+    .camera-info {
+      h3 {
+        margin: 0 0 4px 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .camera-id {
+        font-size: 11px;
+        opacity: 0.8;
+        font-family: monospace;
+      }
+    }
+
+    .camera-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        
+        &.loading {
+          background: #ffa502;
+          animation: pulse 1.5s infinite;
+        }
+        
+        &.connected {
+          background: #2ed573;
+        }
+        
+        &.error {
+          background: #ff4757;
+        }
+      }
+
+      &.error {
+        color: #ff4757;
+      }
+    }
+  }
+
+  .camera-content {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+
+    .loading-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      color: white;
+
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+    }
+
+    .error-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      color: #666;
+      text-align: center;
+      padding: 40px 20px;
+
+      .error-icon {
+        font-size: 48px;
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .retry-btn {
+        padding: 8px 16px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #0056b3;
+        }
+      }
+    }
+
+    .video-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .camera-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #1a1a1a;
+      }
+
+      .recording-indicator {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(255, 0, 0, 0.9);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        .recording-dot {
+          width: 6px;
+          height: 6px;
+          background: white;
+          border-radius: 50%;
+          animation: pulse 1s infinite;
+        }
+      }
+    }
+
+    .camera-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 8px 12px;
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+
+      .control-btn {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.3);
+          transform: scale(1.1);
+        }
+
+        &.active {
+          background: #ff4757;
+        }
+      }
+    }
+  }
+
+  &:hover .camera-controls {
+    opacity: 1;
+  }
+
+  .camera-footer {
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    opacity: 0.8;
+
+    .timestamp {
+      font-family: monospace;
+    }
+
+    .resolution {
+      font-family: monospace;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+// 풀스크린 상태에서의 추가 스타일
+.camera-view:fullscreen {
+  .camera-content .camera-controls {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover .camera-content .camera-controls {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .camera-view {
+    .camera-header {
+      padding: 10px 12px;
+
+      .camera-info h3 {
+        font-size: 13px;
+      }
+
+      .camera-status {
+        font-size: 11px;
+      }
+    }
+
+    .camera-content .camera-controls {
+      opacity: 1;
+      
+      .control-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+      }
+    }
+
+    .camera-footer {
+      padding: 6px 12px;
+      font-size: 10px;
+    }
+  }
+}

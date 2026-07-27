@@ -1,0 +1,41 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__dialog__base {
+  @include border(transparent);
+  gap: 32px;
+  padding: 32px;
+  box-shadow: 2px 2px 13.3px 3px rgba(0, 0, 0, 0.1);
+
+  .ubt__dialog__summary {
+    @include text-2xl;
+    @include font-bold;
+    padding: 0;
+  }
+
+  .ubt__dialog__actions {
+    @include flex(center, center);
+    padding: 0;
+
+    .ubt__button {
+      height: 60px;
+      width: 100%;
+      background-color: $button-primary;
+      @include text-base;
+      color: $text-inverse;
+
+      &.cancel {
+        width: 162px;
+        flex: none;
+        background-color: $secondary-500;
+        color: $text-inverse;
+      }
+
+      &.submit {
+        &:disabled {
+          background-color: $gray-300;
+          color: $text-disabled-placeholder;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__pagination {
+  height: 28px;
+  margin: initial;
+  padding: 24px 0;
+
+  .ubt__pagination__buttons {
+    gap: 8px;
+    padding: initial;
+
+    button {
+      background-color: transparent;
+    }
+
+    .ubt__pagination__items {
+      .ubt__pagination__item {
+        color: $text-secondary;
+        font-weight: 400;
+
+        &.active {
+          color: $primary-500;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .ubt__pagination__left__arrow,
+    .ubt__pagination__left__arrow__start {
+      width: auto;
+    }
+
+    .ubt__pagination__right__arrow,
+    .ubt__pagination__right__arrow__start {
+      width: auto;
+    }
+  }
+}

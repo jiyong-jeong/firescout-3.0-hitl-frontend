@@ -1,0 +1,61 @@
+@use "@/styles/utils.scss" as *;
+
+.form__input__element {
+  width: 100%;
+}
+
+.ubt__input {
+  width: 100%;
+
+  &.disabled {
+    .ubt__input__field {
+      input {
+        background-color: $gray-100;
+      }
+    }
+  }
+
+  .ubt__input__label {
+    margin-bottom: 8px;
+  }
+
+  .ubt__input__field {
+    height: 48px;
+    width: 100%;
+    @include border(transparent);
+
+    input {
+      color: $text-primary;
+      @include border($gray-400);
+
+      &:focus {
+        @include border($primary-500);
+      }
+
+      &:read-only {
+        background-color: $gray-100;
+
+        &:focus {
+          // @apply border-gray-200;
+          @include border($gray-200);
+        }
+      }
+
+      &::placeholder {
+        color: $text-disabled-placeholder;
+        font-size: 16px;
+        line-height: 150%;
+        font-weight: 400;
+      }
+    }
+
+    button.ubt__input__lock__icon {
+      background-color: transparent;
+
+      svg {
+        height: 100%;
+        width: 100%;
+      }
+    }
+  }
+}

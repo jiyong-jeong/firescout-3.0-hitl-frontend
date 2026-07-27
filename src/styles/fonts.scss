@@ -1,0 +1,12 @@
+@font-face {
+  font-family: "Pretendard";
+  font-style: normal;
+  font-weight: 45 900;
+  font-display: swap;
+  src: url("/fonts/PretendardGOVVariable.ttf");
+}
+
+html,
+body {
+  font-family: "Pretendard", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}

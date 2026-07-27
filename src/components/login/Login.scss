@@ -1,0 +1,40 @@
+@use "@/styles/utils.scss" as *;
+
+.login__title {
+  @include text-3xl;
+  @include font-bold;
+  color: $text-primary;
+}
+
+.login__form {
+  @include flex(center, center);
+  gap: 24px;
+  flex-direction: column;
+  width: 100%;
+
+  & > div {
+    width: 100%;
+
+    &:last-of-type {
+      margin-top: 8px;
+    }
+  }
+
+  .ubt__label {
+    @include text-base;
+    @include font-normal;
+    color: $text-primary;
+  }
+
+  .ubt__button {
+    width: 100%;
+  }
+
+  .login__form__error {
+    @include border(transparent);
+    padding: 14px 16px;
+    @include text-sm;
+    color: $text-error;
+    background-color: $background-error;
+  }
+}

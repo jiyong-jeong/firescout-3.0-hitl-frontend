@@ -1,0 +1,65 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__select {
+  height: 100%;
+  width: 100%;
+
+  .ubt__select__summary {
+    height: 40px;
+    @include border($gray-400);
+
+    &.open {
+      @include border($primary-500);
+
+      .ubt__select__icon__arrow {
+        & > svg {
+          transform: rotate(180deg);
+        }
+      }
+    }
+    .ubt__select__summary__title {
+      @include text-base;
+      @include font-normal;
+      color: $text-primary;
+
+      .ubt__select__placeholder {
+        @include text-base;
+        @include font-medium;
+        color: $gray-600;
+      }
+    }
+  }
+}
+
+.ubt__popover__popper {
+  .ubt__popover__popper__content {
+    overflow: hidden;
+    @include border($primary-500);
+
+    .ubt__select__options {
+      .ubt__select__item {
+        // @apply block h-10 text-base font-normal leading-[42px] last:border-b-0 hover:bg-primary-50;
+        @include ellipsis();
+        display: block;
+        height: 40px;
+        @include text-base;
+        line-height: 42px;
+        @include font-normal;
+
+        &:last-of-type {
+          border-bottom: 0px;
+        }
+
+        &:hover {
+          background-color: $primary-50;
+        }
+
+        &.selected {
+          // @apply font-medium text-primary-500;
+          @include font-medium;
+          color: $primary-500;
+        }
+      }
+    }
+  }
+}

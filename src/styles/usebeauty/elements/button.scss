@@ -1,0 +1,27 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__button {
+  @include flex(center, center);
+  @include border(transparent);
+  height: 60px;
+  padding: 16px;
+  background-color: $primary-500;
+  box-shadow: none;
+
+  &:disabled {
+    color: $text-disabled-placeholder;
+    background-color: $button-primary-disabled;
+    box-shadow: none;
+
+    .ubt__button__context {
+      color: $text-disabled-placeholder;
+    }
+  }
+
+  .ubt__button__context {
+    color: $text-inverse;
+    white-space: nowrap;
+    @include text-base;
+    @include font-medium;
+  }
+}

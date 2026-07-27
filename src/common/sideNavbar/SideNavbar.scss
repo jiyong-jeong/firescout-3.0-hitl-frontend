@@ -1,0 +1,118 @@
+@use "@/styles/utils.scss" as *;
+
+.side__navbar__wrapper {
+  @include flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-shrink: 0;
+  height: 100%;
+  width: 240px;
+  border-right: 1px solid $secondary-300;
+  background-color: $secondary-50;
+  max-width: 60px;
+  overflow: hidden;
+  transition: max-width ease-in-out;
+
+  &.expanded {
+    max-width: 240px;
+    overflow: unset;
+  }
+
+  .side__navbar__logo__container {
+    @include flex(center, center);
+    height: 60px;
+    padding: 16px;
+    border-bottom: 1px solid $secondary-300;
+
+    .logo-group {
+      @include flex(center, center);
+      gap: 16px;
+    }
+
+    .menu-icon {
+      @include flex(center, center);
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+    }
+
+    span {
+      @include text-base;
+      @include font-medium;
+      color: $secondary-800;
+      text-wrap: nowrap;
+    }
+  }
+
+  .side__navbar__menu__wrapper {
+    color: $text-disabled-placeholder;
+
+    &.expanded {
+      overflow-y: auto;
+    }
+
+    ul {
+      @include flex;
+      flex-direction: column;
+      gap: 16px;
+
+      &.subMenu {
+        gap: 0;
+      }
+
+      li {
+        @include text-lg;
+        font-family: 'Pretendard', sans-serif;
+        font-weight: 500;
+        font-size: 18px;
+        padding: 12px 16px;
+
+        &.subMenu {
+          @include text-base;
+          padding: 10px 16px 10px 10px;
+        }
+
+        div {
+          @include flex(center, flex-start);
+          gap: 16px;
+          cursor: pointer;
+
+          &.active {
+            color: #373EFF;
+            font-weight: 700;
+          }
+
+          span.side__navbar__menu__label {
+            flex: 1;
+          }
+        }
+
+        a {
+          @include flex(center, flex-start);
+          gap: 16px;
+          cursor: pointer;
+
+          &.active {
+            color: #373EFF;
+            font-weight: 700;
+          }
+        }
+      }
+    }
+  }
+
+  .side__navbar__footer {
+    @include flex(flex-end, center);
+    flex: 1;
+    padding-bottom: 16px;
+
+    .firescout__version {
+      color: $secondary-500;
+      @include text-xs;
+
+      &::selection {
+        color: $text-primary;
+      }
+    }
+  }
+}

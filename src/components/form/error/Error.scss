@@ -1,0 +1,8 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__form__error {
+  margin-top: 8px;
+  @include text-xs;
+  @include font-normal;
+  color: $text-error;
+}

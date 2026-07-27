@@ -1,0 +1,25 @@
+@use "@/styles/utils.scss" as *;
+
+.ubt__checkbox {
+  .ubt__label.ubt__checkbox__label {
+    cursor: pointer;
+
+    .ubt__label__text {
+      @include text-base;
+      margin: initial;
+    }
+
+    .ubt__checkbox__container {
+      @include border($gray-500, 4px);
+
+      input[type="checkbox"] {
+        @include font-medium;
+      }
+
+      &:has(input[type="checkbox"]:checked) {
+        @include border($primary-500, 4px);
+        background-color: $primary-500;
+      }
+    }
+  }
+}

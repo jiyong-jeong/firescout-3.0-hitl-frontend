@@ -1,0 +1,43 @@
+.monitoring-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: -24px;
+  height: calc(100% + 48px);
+
+  .monitoring-content {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+
+    .left-panel {
+      flex-shrink: 0;
+    }
+
+    .right-panel {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .monitoring-page {
+    .monitoring-content {
+      flex-direction: column;
+
+      .left-panel {
+        height: 300px;
+        flex-shrink: 0;
+      }
+
+      .right-panel {
+        padding: 15px;
+        
+        .alarm-detail-section {
+          height: 200px;
+        }
+      }
+    }
+  }
+}

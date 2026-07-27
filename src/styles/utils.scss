@@ -1,0 +1,153 @@
+// SCSS Variables
+$white: var(--Color-white);
+
+$primary-900: var(--Color-Primary-900);
+$primary-800: var(--Color-Primary-800);
+$primary-700: var(--Color-Primary-700);
+$primary-600: var(--Color-Primary-600);
+$primary-500: var(--Color-Primary-500);
+$primary-400: var(--Color-Primary-400);
+$primary-300: var(--Color-Primary-300);
+$primary-200: var(--Color-Primary-200);
+$primary-100: var(--Color-Primary-100);
+$primary-50: var(--Color-Primary-50);
+
+$secondary-900: var(--Color-Secondary-900);
+$secondary-800: var(--Color-Secondary-800);
+$secondary-700: var(--Color-Secondary-700);
+$secondary-600: var(--Color-Secondary-600);
+$secondary-500: var(--Color-Secondary-500);
+$secondary-400: var(--Color-Secondary-400);
+$secondary-300: var(--Color-Secondary-300);
+$secondary-200: var(--Color-Secondary-200);
+$secondary-100: var(--Color-Secondary-100);
+$secondary-50: var(--Color-Secondary-50);
+
+$gray-900: var(--Color-Gray-900);
+$gray-700: var(--Color-Gray-700);
+$gray-600: var(--Color-Gray-600);
+$gray-500: var(--Color-Gray-500);
+$gray-400: var(--Color-Gray-400);
+$gray-300: var(--Color-Gray-300);
+$gray-200: var(--Color-Gray-200);
+$gray-100: var(--Color-Gray-100);
+
+$red-500: var(--Color-Red-500);
+$red-100: var(--Color-Red-100);
+
+$green-500: var(--Color-Green-500);
+$green-100: var(--Color-Green-100);
+
+$cyan-500: var(--Color-Cyan-500);
+$cyan-100: var(--Color-Cyan-100);
+
+$designated-red-50: var(--Designated-Red-50);
+$designated-red-40: var(--Designated-Red-40);
+$designated-red-30: var(--Designated-Red-30);
+$designated-red-20: var(--Designated-Red-20);
+$designated-red-10: var(--Designated-Red-10);
+
+$designated-blue-50: var(--Designated-Blue-50);
+$designated-blue-40: var(--Designated-Blue-40);
+$designated-blue-30: var(--Designated-Blue-30);
+$designated-blue-20: var(--Designated-Blue-20);
+$designated-blue-10: var(--Designated-Blue-10);
+
+$designated-green-50: var(--Designated-Green-50);
+$designated-green-40: var(--Designated-Green-40);
+$designated-green-30: var(--Designated-Green-30);
+$designated-green-20: var(--Designated-Green-20);
+$designated-green-10: var(--Designated-Green-10);
+
+$background-surface: var(--Color-white);
+$background-disabled: var(--Color-Gray-100);
+$background-selected: var(--Color-Primary-50);
+$background-error: var(--Color-Red-100);
+
+$border-input: var(--Color-Gray-400);
+$border-selected: var(--Color-Primary-500);
+
+$text-primary: var(--Color-Gray-900);
+$text-secondary: var(--Color-Gray-700);
+$text-disabled-placeholder: var(--Color-Gray-600);
+$text-inverse: var(--Color-white);
+$text-error: var(--Color-Red-500);
+$text-success: var(--Color-Green-500);
+$text-accent: var(--Color-Primary-500);
+
+$button-primary: var(--Color-Primary-500);
+$button-primary-disabled: var(--Color-Gray-300);
+$button-surface-disabled: var(--Color-Gray-200);
+
+// Mixins
+@mixin flex($align: initial, $justify: initial) {
+  display: flex;
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-xs {
+  font-size: 12px;
+  line-height: 150%;
+}
+
+@mixin text-sm {
+  font-size: 14px;
+  line-height: 150%;
+}
+
+@mixin text-base {
+  font-size: 16px;
+  line-height: 150%;
+}
+
+@mixin text-lg {
+  font-size: 18px;
+  line-height: 150%;
+}
+
+@mixin text-xl {
+  font-size: 20px;
+  line-height: 150%;
+}
+
+@mixin text-2xl {
+  font-size: 24px;
+  line-height: 150%;
+}
+
+@mixin text-3xl {
+  font-size: 28px;
+  line-height: 150%;
+}
+
+@mixin font-normal {
+  font-weight: 400;
+}
+
+@mixin font-medium {
+  font-weight: 500;
+}
+
+@mixin font-semibold {
+  font-weight: 600;
+}
+
+@mixin font-bold {
+  font-weight: 700;
+}
+
+@mixin border($color: $gray-300, $radius: 8px) {
+  border: 1px solid $color;
+  border-radius: $radius;
+}
+
+@mixin shadow {
+  box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.1);
+}
